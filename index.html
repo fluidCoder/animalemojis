@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Emojis — note_animals plugin reference</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #1d232b;
+    --muted: #6b7480;
+    --accent: #4a90e2;
+    --border: #e2e6eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c;
+      --card: #1d232b;
+      --ink: #e8ecf1;
+      --muted: #9aa4b0;
+      --border: #2c333d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+    max-width: 980px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 0.9rem; }
+  h2 {
+    font-size: 1.05rem;
+    margin: 28px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    width: 96px;
+    padding: 10px 4px 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    font: inherit;
+    color: inherit;
+    transition: transform 0.08s, border-color 0.08s;
+  }
+  .chip:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .chip .e { display: block; font-size: 1.9rem; line-height: 1.2; font-family: "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+  .chip .n { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
+  .badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+  .defaults {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .defaults div { text-align: center; font-size: 0.85rem; }
+  .defaults .e { display: block; font-size: 1.6rem; font-family: "Segoe UI Emoji", sans-serif; }
+  .notes {
+    background: var(--card);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 24px;
+    font-size: 0.85rem;
+  }
+  .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  #q {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  #count { color: var(--muted); font-size: 0.8rem; margin: 0 0 8px; }
+  #toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<h1>Animal Emojis <span class="badge">note_animals plugin</span></h1>
+<p class="sub">Click any animal to copy it — then paste into the plugin's rule editor (e.g. <code>C4=🐱</code>). Any single-codepoint emoji works; glyphs render as text elements on the staff.</p>
+
+<input id="q" type="search" placeholder="Filter by name…">
+<p id="count"></p>
+
+<h2>Current plugin defaults</h2>
+<div class="defaults">
+  <div><span class="e">🐱</span>C — cat face</div>
+  <div><span class="e">🦊</span>C♯ — fox</div>
+  <div><span class="e">🐶</span>D — dog face</div>
+  <div><span class="e">🐺</span>E♭ — wolf</div>
+  <div><span class="e">🐭</span>E — mouse face</div>
+  <div><span class="e">🐹</span>F — hamster</div>
+  <div><span class="e">🐯</span>F♯ — tiger face</div>
+  <div><span class="e">🐰</span>G — rabbit face</div>
+  <div><span class="e">🦁</span>G♯ — lion</div>
+  <div><span class="e">🐸</span>A — frog</div>
+  <div><span class="e">🐻</span>B♭ — bear face</div>
+  <div><span class="e">🐵</span>B — monkey face</div>
+</div>
+
+<h2>Pets &amp; farm</h2>
+<div class="grid" data-cat="pets-farm">
+  <button class="chip" title="dog face"><span class="e">🐶</span><span class="n">dog face</span></button>
+  <button class="chip" title="dog"><span class="e">🐕</span><span class="n">dog</span></button>
+  <button class="chip" title="poodle"><span class="e">🐩</span><span class="n">poodle</span></button>
+  <button class="chip" title="wolf"><span class="e">🐺</span><span class="n">wolf</span></button>
+  <button class="chip" title="fox"><span class="e">🦊</span><span class="n">fox</span></button>
+  <button class="chip" title="raccoon"><span class="e">🦝</span><span class="n">raccoon</span></button>
+  <button class="chip" title="cat face"><span class="e">🐱</span><span class="n">cat face</span></button>
+  <button class="chip" title="cat"><span class="e">🐈</span><span class="n">cat</span></button>
+  <button class="chip" title="hamster"><span class="e">🐹</span><span class="n">hamster</span></button>
+  <button class="chip" title="mouse face"><span class="e">🐭</span><span class="n">mouse face</span></button>
+  <button class="chip" title="mouse"><span class="e">🐁</span><span class="n">mouse</span></button>
+  <button class="chip" title="rat"><span class="e">🐀</span><span class="n">rat</span></button>
+  <button class="chip" title="rabbit face"><span class="e">🐰</span><span class="n">rabbit face</span></button>
+  <button class="chip" title="rabbit"><span class="e">🐇</span><span class="n">rabbit</span></button>
+  <button class="chip" title="horse"><span class="e">🐎</span><span class="n">horse</span></button>
+  <button class="chip" title="horse face"><span class="e">🐴</span><span class="n">horse face</span></button>
+  <button class="chip" title="cow face"><span class="e">🐮</span><span class="n">cow face</span></button>
+  <button class="chip" title="ox"><span class="e">🐂</span><span class="n">ox</span></button>
+  <button class="chip" title="water buffalo"><span class="e">🐃</span><span class="n">water buffalo</span></button>
+  <button class="chip" title="cow"><span class="e">🐄</span><span class="n">cow</span></button>
+  <button class="chip" title="pig face"><span class="e">🐷</span><span class="n">pig face</span></button>
+  <button class="chip" title="pig"><span class="e">🐖</span><span class="n">pig</span></button>
+  <button class="chip" title="boar"><span class="e">🐗</span><span class="n">boar</span></button>
+  <button class="chip" title="pig nose"><span class="e">🐽</span><span class="n">pig nose</span></button>
+  <button class="chip" title="ram"><span class="e">🐏</span><span class="n">ram</span></button>
+  <button class="chip" title="sheep"><span class="e">🐑</span><span class="n">sheep</span></button>
+  <button class="chip" title="goat"><span class="e">🐐</span><span class="n">goat</span></button>
+  <button class="chip" title="rooster"><span class="e">🐓</span><span class="n">rooster</span></button>
+  <button class="chip" title="chicken"><span class="e">🐔</span><span class="n">chicken</span></button>
+  <button class="chip" title="hatching chick"><span class="e">🐣</span><span class="n">hatching chick</span></button>
+  <button class="chip" title="baby chick"><span class="e">🐤</span><span class="n">baby chick</span></button>
+  <button class="chip" title="turkey"><span class="e">🦃</span><span class="n">turkey</span></button>
+  <button class="chip" title="llama"><span class="e">🦙</span><span class="n">llama</span></button>
+  <button class="chip" title="two-hump camel"><span class="e">🐫</span><span class="n">2-hump camel</span></button>
+  <button class="chip" title="dromedary camel"><span class="e">🐪</span><span class="n">1-hump camel</span></button>
+  <button class="chip" title="donkey (Emoji 15.0)"><span class="e">🫏</span><span class="n">donkey ★</span></button>
+</div>
+
+<h2>Wild mammals</h2>
+<div class="grid" data-cat="wild-mammals">
+  <button class="chip" title="lion"><span class="e">🦁</span><span class="n">lion</span></button>
+  <button class="chip" title="tiger face"><span class="e">🐯</span><span class="n">tiger face</span></button>
+  <button class="chip" title="tiger"><span class="e">🐅</span><span class="n">tiger</span></button>
+  <button class="chip" title="leopard"><span class="e">🐆</span><span class="n">leopard</span></button>
+  <button class="chip" title="elephant"><span class="e">🐘</span><span class="n">elephant</span></button>
+  <button class="chip" title="rhinoceros"><span class="e">🦏</span><span class="n">rhinoceros</span></button>
+  <button class="chip" title="hippopotamus"><span class="e">🦛</span><span class="n">hippo</span></button>
+  <button class="chip" title="giraffe"><span class="e">🦒</span><span class="n">giraffe</span></button>
+  <button class="chip" title="zebra"><span class="e">🦓</span><span class="n">zebra</span></button>
+  <button class="chip" title="unicorn"><span class="e">🦄</span><span class="n">unicorn</span></button>
+  <button class="chip" title="deer"><span class="e">🦌</span><span class="n">deer</span></button>
+  <button class="chip" title="moose (Emoji 15.0)"><span class="e">🫎</span><span class="n">moose ★</span></button>
+  <button class="chip" title="bear face"><span class="e">🐻</span><span class="n">bear face</span></button>
+  <button class="chip" title="koala"><span class="e">🐨</span><span class="n">koala</span></button>
+  <button class="chip" title="panda"><span class="e">🐼</span><span class="n">panda</span></button>
+  <button class="chip" title="gorilla"><span class="e">🦍</span><span class="n">gorilla</span></button>
+  <button class="chip" title="orangutan"><span class="e">🦧</span><span class="n">orangutan</span></button>
+  <button class="chip" title="monkey"><span class="e">🐒</span><span class="n">monkey</span></button>
+  <button class="chip" title="monkey face"><span class="e">🐵</span><span class="n">monkey face</span></button>
+  <button class="chip" title="see-no-evil monkey"><span class="e">🙈</span><span class="n">see no evil</span></button>
+  <button class="chip" title="hear-no-evil monkey"><span class="e">🙉</span><span class="n">hear no evil</span></button>
+  <button class="chip" title="speak-no-evil monkey"><span class="e">🙊</span><span class="n">speak no evil</span></button>
+  <button class="chip" title="bat"><span class="e">🦇</span><span class="n">bat</span></button>
+  <button class="chip" title="skunk"><span class="e">🦨</span><span class="n">skunk</span></button>
+  <button class="chip" title="badger"><span class="e">🦡</span><span class="n">badger</span></button>
+  <button class="chip" title="beaver"><span class="e">🦫</span><span class="n">beaver</span></button>
+  <button class="chip" title="otter"><span class="e">🦦</span><span class="n">otter</span></button>
+  <button class="chip" title="sloth"><span class="e">🦥</span><span class="n">sloth</span></button>
+</div>
+
+<h2>Birds</h2>
+<div class="grid" data-cat="birds">
+  <button class="chip" title="bird"><span class="e">🐦</span><span class="n">bird</span></button>
+  <button class="chip" title="penguin"><span class="e">🐧</span><span class="n">penguin</span></button>
+  <button class="chip" title="dove"><span class="e">🕊️</span><span class="n">dove</span></button>
+  <button class="chip" title="eagle"><span class="e">🦅</span><span class="n">eagle</span></button>
+  <button class="chip" title="duck"><span class="e">🦆</span><span class="n">duck</span></button>
+  <button class="chip" title="swan"><span class="e">🦢</span><span class="n">swan</span></button>
+  <button class="chip" title="flamingo"><span class="e">🦩</span><span class="n">flamingo</span></button>
+  <button class="chip" title="peacock"><span class="e">🦚</span><span class="n">peacock</span></button>
+  <button class="chip" title="parrot"><span class="e">🦜</span><span class="n">parrot</span></button>
+  <button class="chip" title="goose (Emoji 15.0)"><span class="e">🪿</span><span class="n">goose ★</span></button>
+</div>
+
+<h2>Reptiles &amp; amphibians</h2>
+<div class="grid" data-cat="reptiles">
+  <button class="chip" title="frog"><span class="e">🐸</span><span class="n">frog</span></button>
+  <button class="chip" title="turtle"><span class="e">🐢</span><span class="n">turtle</span></button>
+  <button class="chip" title="lizard"><span class="e">🦎</span><span class="n">lizard</span></button>
+  <button class="chip" title="sauropod"><span class="e">🦕</span><span class="n">sauropod</span></button>
+  <button class="chip" title="T-rex"><span class="e">🦖</span><span class="n">T-rex</span></button>
+  <button class="chip" title="snake"><span class="e">🐍</span><span class="n">snake</span></button>
+  <button class="chip" title="crocodile"><span class="e">🐊</span><span class="n">crocodile</span></button>
+  <button class="chip" title="dragon"><span class="e">🐉</span><span class="n">dragon</span></button>
+  <button class="chip" title="dragon face"><span class="e">🐲</span><span class="n">dragon face</span></button>
+</div>
+
+<h2>Sea creatures</h2>
+<div class="grid" data-cat="sea">
+  <button class="chip" title="spouting whale"><span class="e">🐳</span><span class="n">spouting whale</span></button>
+  <button class="chip" title="whale"><span class="e">🐋</span><span class="n">whale</span></button>
+  <button class="chip" title="dolphin"><span class="e">🐬</span><span class="n">dolphin</span></button>
+  <button class="chip" title="shark"><span class="e">🦈</span><span class="n">shark</span></button>
+  <button class="chip" title="octopus"><span class="e">🐙</span><span class="n">octopus</span></button>
+  <button class="chip" title="squid"><span class="e">🦑</span><span class="n">squid</span></button>
+  <button class="chip" title="shrimp"><span class="e">🦐</span><span class="n">shrimp</span></button>
+  <button class="chip" title="lobster"><span class="e">🦞</span><span class="n">lobster</span></button>
+  <button class="chip" title="crab"><span class="e">🦀</span><span class="n">crab</span></button>
+  <button class="chip" title="seal (Emoji 14.0)"><span class="e">🦭</span><span class="n">seal ★</span></button>
+  <button class="chip" title="jellyfish (Emoji 15.0)"><span class="e">🪼</span><span class="n">jellyfish ★</span></button>
+  <button class="chip" title="fish"><span class="e">🐠</span><span class="n">fish</span></button>
+  <button class="chip" title="tropical fish"><span class="e">🐡</span><span class="n">tropical fish</span></button>
+  <button class="chip" title="spiral shell"><span class="e">🐚</span><span class="n">shell</span></button>
+  <button class="chip" title="snail"><span class="e">🐌</span><span class="n">snail</span></button>
+</div>
+
+<h2>Insects &amp; arachnids</h2>
+<div class="grid" data-cat="insects">
+  <button class="chip" title="butterfly"><span class="e">🦋</span><span class="n">butterfly</span></button>
+  <button class="chip" title="honeybee"><span class="e">🐝</span><span class="n">honeybee</span></button>
+  <button class="chip" title="ladybug"><span class="e">🐞</span><span class="n">ladybug</span></button>
+  <button class="chip" title="bug"><span class="e">🐛</span><span class="n">bug</span></button>
+  <button class="chip" title="ant"><span class="e">🐜</span><span class="n">ant</span></button>
+  <button class="chip" title="mosquito"><span class="e">🦟</span><span class="n">mosquito</span></button>
+  <button class="chip" title="cricket"><span class="e">🦗</span><span class="n">cricket</span></button>
+  <button class="chip" title="spider"><span class="e">🕷️</span><span class="n">spider</span></button>
+  <button class="chip" title="scorpion"><span class="e">🦂</span><span class="n">scorpion</span></button>
+</div>
+
+<h2>New in 2025–2026 — test before use</h2>
+<div class="grid" data-cat="new">
+  <button class="chip" title="orca (Emoji 17.0)"><span class="e">🫍</span><span class="n">orca ★★</span></button>
+  <div class="chip" style="cursor:default" title="hairy creature — Emoji 17.0; glyph availability varies by font/OS">
+    <span class="e">❓</span><span class="n">hairy creature (17.0)</span>
+  </div>
+  <div class="chip" style="cursor:default" title="monarch butterfly — Emoji 18.0; glyph availability varies by font/OS">
+    <span class="e">❓</span><span class="n">monarch butterfly (18.0)</span>
+  </div>
+</div>
+
+<div class="notes">
+  <strong>Rendering notes for MuseScore:</strong>
+  <ul>
+    <li>★ = added in Emoji 14–15 (2021–2023) — safe on current systems; ★★ = 2025+ additions that need an updated Windows emoji font.</li>
+    <li>Prefer single-codepoint emojis. Avoid ZWJ sequences like 🐦‍🔥 (phoenix) — MuseScore's bundled Qt 5.9 may render the parts as separate glyphs side by side.</li>
+    <li>Color display on Windows comes from Segoe UI Emoji; everything above is long-established except the last section, which depends on font updates.</li>
+    <li>In the plugin: paste the emoji after <code>=</code> in a rule line (e.g. <code>C4=🦄</code>), or use it without an octave to match every octave.</li>
+  </ul>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var toast = document.getElementById("toast");
+  var countEl = document.getElementById("count");
+  var q = document.getElementById("q");
+  var timer;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove("show"); }, 1400);
+  }
+
+  function copyEmoji(chip) {
+    var glyph = chip.querySelector(".e").textContent.trim();
+    if (!glyph || glyph === "❓") return;
+    var done = function () { showToast("Copied " + glyph); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(glyph).then(done, function () { fallbackCopy(glyph, done); });
+    } else {
+      fallbackCopy(glyph, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { showToast("Copy failed — select manually"); }
+    document.body.removeChild(ta);
+  }
+
+  function applyFilter() {
+    var term = q.value.trim().toLowerCase();
+    var visible = 0;
+    chips.forEach(function (chip) {
+      var match = !term || chip.textContent.toLowerCase().indexOf(term) !== -1;
+      chip.style.display = match ? "" : "none";
+      if (match) visible++;
+    });
+    // Hide category headings whose grid became empty.
+    Array.prototype.slice.call(document.querySelectorAll("[data-cat]")).forEach(function (grid) {
+      var kids = Array.prototype.slice.call(grid.children);
+      var anyVisible = kids.some(function (c) { return c.style.display !== "none"; });
+      var h2 = grid.previousElementSibling;
+      if (!anyVisible && kids.length) {
+        grid.style.display = "none";
+        if (h2 && h2.tagName === "H2") h2.style.display = "none";
+      } else {
+        grid.style.display = "";
+        if (h2 && h2.tagName === "H2") h2.style.display = "";
+      }
+    });
+    countEl.textContent = term ? visible + " match" + (visible === 1 ? "" : "es") : chips.length + " animals listed";
+  }
+
+  chips.forEach(function (chip) {
+    if (chip.tagName === "BUTTON") chip.addEventListener("click", function () { copyEmoji(chip); });
+  });
+  q.addEventListener("input", applyFilter);
+  applyFilter();
+})();
+</script>
+
+</body>
+</html>
